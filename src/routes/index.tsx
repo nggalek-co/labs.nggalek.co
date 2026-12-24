@@ -294,39 +294,24 @@ function Home() {
             </div>
           </a>
 
-          <nav className="hidden md:flex items-center gap-8 text-sm text-neutral-400">
-            <a
-              href="#karya"
-              className="hover:text-neutral-100 transition-colors"
-            >
-              Works
-            </a>
+          <nav className="hidden md:flex items-center gap-5 lg:gap-6 xl:gap-8 text-sm text-neutral-400 whitespace-nowrap">
             <a
               href="/showcase"
-              className="text-emerald-400 font-medium hover:text-emerald-300 transition-colors inline-flex items-center gap-1.5"
-            >
-              <span>Showcase</span>
-              <span className="px-1.5 py-0.5 text-[10px] uppercase font-mono rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
-                All
-              </span>
-            </a>
-            <a
-              href="#alur"
               className="hover:text-neutral-100 transition-colors"
             >
-              Alur Kerja
+              Showcase
+            </a>
+            <a
+              href="/people"
+              className="hover:text-neutral-100 transition-colors"
+            >
+              People
             </a>
             <a
               href="#layanan"
               className="hover:text-neutral-100 transition-colors"
             >
               Capabilities
-            </a>
-            <a
-              href="#prinsip"
-              className="hover:text-neutral-100 transition-colors"
-            >
-              Prinsip
             </a>
             <a
               href="#kontak"
@@ -339,7 +324,7 @@ function Home() {
           <div className="hidden md:flex items-center gap-4">
             <a
               href="#kontak"
-              className="inline-flex items-center justify-center px-4 py-2 text-sm font-medium rounded-lg bg-neutral-100 text-neutral-950 hover:bg-neutral-200 transition-colors"
+              className="inline-flex items-center justify-center px-4 py-2 text-sm font-medium rounded-lg bg-neutral-100 text-neutral-950 hover:bg-neutral-200 transition-colors whitespace-nowrap shrink-0"
             >
               Mulai Project
             </a>
@@ -358,28 +343,18 @@ function Home() {
         {mobileMenuOpen && (
           <div className="md:hidden border-b border-neutral-900 bg-neutral-950 px-6 py-5 space-y-4 text-base">
             <a
-              href="#karya"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-neutral-300 hover:text-white"
-            >
-              Works
-            </a>
-            <a
               href="/showcase"
               onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center justify-between text-emerald-400 font-medium hover:text-emerald-300"
+              className="block text-neutral-300 hover:text-white"
             >
-              <span>Showcase (Semua Karya)</span>
-              <span className="px-1.5 py-0.5 text-[10px] uppercase font-mono rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
-                5+ Inisiatif
-              </span>
+              Showcase (Semua Karya)
             </a>
             <a
-              href="#alur"
+              href="/people"
               onClick={() => setMobileMenuOpen(false)}
               className="block text-neutral-300 hover:text-white"
             >
-              Alur Kerja
+              People
             </a>
             <a
               href="#layanan"
@@ -387,13 +362,6 @@ function Home() {
               className="block text-neutral-300 hover:text-white"
             >
               Capabilities
-            </a>
-            <a
-              href="#prinsip"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-neutral-300 hover:text-white"
-            >
-              Prinsip
             </a>
             <a
               href="#kontak"
@@ -1254,6 +1222,9 @@ function Home() {
               </a>
               <a href="/showcase" className="text-emerald-400 hover:text-emerald-300 transition-colors">
                 Showcase
+              </a>
+              <a href="/people" className="hover:text-neutral-200 transition-colors">
+                People
               </a>
               <a href="#alur" className="hover:text-neutral-200 transition-colors">
                 Alur Kerja

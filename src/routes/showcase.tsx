@@ -18,6 +18,7 @@ import {
   X,
 } from '@phosphor-icons/react'
 import { TiltCard } from '../components/spell/tilt-card'
+import { creators, creatorList, type CreatorId } from '../lib/creators'
 
 export const Route = createFileRoute('/showcase')({
   component: ShowcasePage,
@@ -39,6 +40,7 @@ interface ShowcaseItem {
   highlights: string[]
   tags: string[]
   stack: string[]
+  creatorIds: CreatorId[]
   icon: typeof Waveform
   color: {
     badge: string
@@ -74,6 +76,7 @@ const showcaseItems: ShowcaseItem[] = [
     ],
     tags: ['Speech-to-Text', 'Whisper On-Device', 'Privacy-First AI', 'Docs Auto-Sync'],
     stack: ['React 19', 'Whisper Quantized', 'Cloudflare Workers AI', 'Web Audio API', 'ONNX Runtime'],
+    creatorIds: ['abid', 'trigus'],
     icon: Waveform,
     color: {
       badge: 'bg-purple-500/15 text-purple-400 border-purple-500/30',
@@ -107,6 +110,7 @@ const showcaseItems: ShowcaseItem[] = [
     ],
     tags: ['Google Sheets Engine', 'Direct WhatsApp Orders', 'Micro-Retail UMKM', 'Zero-Sub Platform'],
     stack: ['React 19', 'Google Sheets API', 'Google Drive Auth', 'Cloudflare Edge', 'WhatsApp Protocol'],
+    creatorIds: ['abid', 'trigus'],
     icon: Storefront,
     color: {
       badge: 'bg-orange-500/15 text-orange-400 border-orange-500/30',
@@ -140,6 +144,7 @@ const showcaseItems: ShowcaseItem[] = [
     ],
     tags: ['Edge PWA', 'Citizen Journalism', 'Ad-Free Reading', '100 Core Web Vitals'],
     stack: ['React 19', 'TanStack Start', 'Cloudflare Workers & Pages', 'TypeScript', 'Tailwind CSS'],
+    creatorIds: ['abid', 'trigus'],
     icon: Newspaper,
     color: {
       badge: 'bg-sky-500/15 text-sky-400 border-sky-500/30',
@@ -173,6 +178,7 @@ const showcaseItems: ShowcaseItem[] = [
     ],
     tags: ['Civic Health', 'Open Data', 'Real-time Hospital Beds', 'Emergency Relief'],
     stack: ['Open Health APIs', 'Serverless Sync', 'Cloudflare Edge', 'Tailwind CSS', 'TypeScript'],
+    creatorIds: ['abid', 'trigus'],
     icon: Hospital,
     color: {
       badge: 'bg-amber-500/15 text-amber-400 border-amber-500/30',
@@ -206,6 +212,7 @@ const showcaseItems: ShowcaseItem[] = [
     ],
     tags: ['Community Advocacy', 'Citizen Journalism', 'Njajah Desa Milang Kori', 'Digital Collective'],
     stack: ['React 19', 'Edge SSR', 'Modern Headless CMS', 'Tailwind CSS v4', 'Open Web Standards'],
+    creatorIds: ['abid', 'trigus'],
     icon: MegaphoneSimple,
     color: {
       badge: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30',
@@ -263,29 +270,26 @@ function ShowcasePage() {
               </div>
             </a>
 
-            <div className="hidden sm:block h-4 w-px bg-neutral-800" />
+            <div className="hidden lg:block h-4 w-px bg-neutral-800" />
 
             <a
               href="/"
-              className="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono text-neutral-400 hover:text-white transition-colors"
+              className="hidden lg:inline-flex items-center gap-1.5 text-xs font-mono text-neutral-400 hover:text-white transition-colors whitespace-nowrap shrink-0"
             >
               <ArrowLeft size={14} />
               <span>Kembali ke Beranda</span>
             </a>
           </div>
 
-          <nav className="hidden md:flex items-center gap-8 text-sm text-neutral-400">
-            <a href="/#karya" className="hover:text-neutral-100 transition-colors">
-              Featured Works
-            </a>
+          <nav className="hidden md:flex items-center gap-5 lg:gap-6 xl:gap-8 text-sm text-neutral-400 whitespace-nowrap">
             <a href="/showcase" className="text-emerald-400 font-semibold transition-colors">
               Showcase
             </a>
+            <a href="/people" className="hover:text-neutral-100 transition-colors">
+              People
+            </a>
             <a href="/#layanan" className="hover:text-neutral-100 transition-colors">
               Capabilities
-            </a>
-            <a href="/#prinsip" className="hover:text-neutral-100 transition-colors">
-              Prinsip
             </a>
             <a href="/#kontak" className="hover:text-neutral-100 transition-colors">
               Kontak
@@ -297,7 +301,7 @@ function ShowcasePage() {
               href="https://wa.me/6281358999660?text=Halo%20nggalek.co%20labs%2C%20saya%20ingin%20diskusi%20tentang%20produk%20showcase"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500 hover:text-neutral-950 transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500 hover:text-neutral-950 transition-colors whitespace-nowrap shrink-0"
             >
               <WhatsappLogo size={16} weight="fill" />
               <span>Diskusi Project</span>
@@ -332,11 +336,11 @@ function ShowcasePage() {
               Showcase (Semua Karya)
             </a>
             <a
-              href="/#karya"
+              href="/people"
               onClick={() => setMobileMenuOpen(false)}
               className="block text-neutral-300 hover:text-white"
             >
-              Featured Works
+              People
             </a>
             <a
               href="/#layanan"
@@ -368,6 +372,24 @@ function ShowcasePage() {
               <span className="px-3 py-1 rounded-full text-xs font-mono text-neutral-400 bg-neutral-900 border border-neutral-800">
                 5 Active Products
               </span>
+              <a
+                href="/people"
+                className="px-3 py-1 rounded-full text-xs font-mono text-neutral-300 bg-neutral-900 border border-neutral-800 hover:border-emerald-500/40 hover:text-emerald-300 transition-colors flex items-center gap-2 group/credit"
+              >
+                <span className="flex -space-x-1.5">
+                  {creatorList.map((c) => (
+                    <img
+                      key={c.id}
+                      src={c.avatar}
+                      alt={c.name}
+                      className="w-4.5 h-4.5 rounded-full ring-1 ring-neutral-950 object-cover"
+                    />
+                  ))}
+                </span>
+                <span>
+                  Crafted by <span className="text-white font-semibold">Abid &amp; Trigus</span>
+                </span>
+              </a>
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-tight max-w-3xl">
@@ -614,7 +636,7 @@ function ShowcasePage() {
                         </div>
                       </div>
 
-                      {/* Bottom Footer Tags */}
+                      {/* Bottom Footer Tags + Creator Credit */}
                       <div className="mt-6 pt-5 border-t border-neutral-800/60 flex flex-wrap items-center justify-between gap-4">
                         <div className="flex flex-wrap gap-2">
                           {item.tags.map((tag) => (
@@ -627,8 +649,35 @@ function ShowcasePage() {
                           ))}
                         </div>
 
-                        <div className="text-xs font-mono text-neutral-500">
-                          Production ID: #{index + 1} • {item.id}
+                        <div className="flex flex-wrap items-center gap-3.5">
+                          <a
+                            href="/people"
+                            className="flex items-center gap-2 group/credit"
+                            title="Lihat profil tim pembuat"
+                          >
+                            <span className="text-[11px] font-mono text-neutral-500">
+                              dibuat oleh
+                            </span>
+                            <span className="flex -space-x-2">
+                              {item.creatorIds.map((cid) => (
+                                <img
+                                  key={cid}
+                                  src={creators[cid].avatar}
+                                  alt={creators[cid].name}
+                                  className="w-6 h-6 rounded-full ring-2 ring-neutral-950 object-cover group-hover/credit:scale-105 transition-transform"
+                                />
+                              ))}
+                            </span>
+                            <span className="text-xs font-mono font-medium text-neutral-300 group-hover/credit:text-emerald-400 transition-colors">
+                              {item.creatorIds
+                                .map((cid) => creators[cid].name.split(' ')[0])
+                                .join(' & ')}
+                            </span>
+                          </a>
+                          <span className="hidden sm:inline text-neutral-800">•</span>
+                          <div className="text-xs font-mono text-neutral-600">
+                            #{index + 1} · {item.id}
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -705,6 +754,9 @@ function ShowcasePage() {
               </a>
               <a href="/showcase" className="text-emerald-400 hover:text-emerald-300 transition-colors">
                 Showcase
+              </a>
+              <a href="/people" className="hover:text-neutral-200 transition-colors">
+                People
               </a>
               <a href="/#layanan" className="hover:text-neutral-200 transition-colors">
                 Capabilities
