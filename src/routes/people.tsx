@@ -52,12 +52,12 @@ function PeoplePage() {
   const [searchQuery, setSearchQuery] = useState('')
 
   const filteredPeople = useMemo(() => {
-    const query = searchQuery.toLowerCase().trim().replace(/^@/, '')
+    const query = searchQuery.toLowerCase().trim()
     if (!query) return creatorList
     return creatorList.filter(
       (p) =>
         p.name.toLowerCase().includes(query) ||
-        p.alias.toLowerCase().includes(query)
+        p.bio.toLowerCase().includes(query)
     )
   }, [searchQuery])
 
@@ -215,7 +215,7 @@ function PeoplePage() {
               />
               <input
                 type="text"
-                placeholder="Cari nama atau @username..."
+                placeholder="Cari nama atau deskripsi..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-9 pr-3 py-1.5 rounded-lg bg-neutral-900 border border-neutral-800 text-xs text-neutral-200 placeholder:text-neutral-500 focus:outline-none focus:border-emerald-500/60 transition-colors"
@@ -267,7 +267,7 @@ function PeoplePage() {
                       className={`h-full rounded-2xl border border-neutral-800 bg-gradient-to-br ${person.color.cardBg} p-6 sm:p-8 ${person.color.borderHover} transition-all duration-300 ${person.color.glow} flex flex-col`}
                     >
                       {/* Profile Header */}
-                      <div className="flex items-start gap-4">
+                      <div className="flex items-center gap-4">
                         <img
                           src={person.avatar}
                           alt={`Foto profil ${person.name}`}
@@ -278,9 +278,6 @@ function PeoplePage() {
                             <h2 className="text-lg font-bold text-white tracking-tight">
                               {person.name}
                             </h2>
-                          </div>
-                          <div className="text-xs text-neutral-400 font-mono mt-1">
-                            {`@${person.alias}`}
                           </div>
                         </div>
                       </div>
