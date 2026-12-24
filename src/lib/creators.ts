@@ -79,7 +79,7 @@ export const creators: Record<CreatorId, Creator> = {
   trigus: {
     id: 'trigus',
     name: 'Trigus Dodik Susilo',
-    alias: 'Mas Trigus',
+    alias: 'mastrigus',
     headline: 'Pekerja media, aktivis literasi digital, dan pendamping pemberdayaan warga',
     bio: 'Pendiri dan pemimpin redaksi Kabar Trenggalek — media lokal yang mengangkat isu warga, lingkungan, dan akuntabilitas daerah. Wartawan bersertifikasi Dewan Pers, Ketua RTIK Kabupaten Trenggalek, dan penggerak komunitas literasi digital Nggalek.co.',
     avatar: 'https://github.com/mastrigus.png',
