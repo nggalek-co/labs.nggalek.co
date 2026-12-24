@@ -3,7 +3,6 @@ import { useState, useMemo } from 'react'
 import {
   ArrowLeft,
   ArrowUpRight,
-  Briefcase,
   Flask,
   Sparkle,
   CheckCircle,
@@ -53,14 +52,12 @@ function PeoplePage() {
   const [searchQuery, setSearchQuery] = useState('')
 
   const filteredPeople = useMemo(() => {
-    const query = searchQuery.toLowerCase().trim()
+    const query = searchQuery.toLowerCase().trim().replace(/^@/, '')
     if (!query) return creatorList
     return creatorList.filter(
       (p) =>
         p.name.toLowerCase().includes(query) ||
-        p.alias.toLowerCase().includes(query) ||
-        p.headline.toLowerCase().includes(query) ||
-        p.skills.some((s) => s.toLowerCase().includes(query))
+        p.alias.toLowerCase().includes(query)
     )
   }, [searchQuery])
 
@@ -218,7 +215,7 @@ function PeoplePage() {
               />
               <input
                 type="text"
-                placeholder="Cari nama, keahlian, alias..."
+                placeholder="Cari nama atau @username..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-9 pr-3 py-1.5 rounded-lg bg-neutral-900 border border-neutral-800 text-xs text-neutral-200 placeholder:text-neutral-500 focus:outline-none focus:border-emerald-500/60 transition-colors"
@@ -282,50 +279,19 @@ function PeoplePage() {
                               {person.name}
                             </h2>
                           </div>
-                          <div className="text-xs text-neutral-400 font-mono mt-0.5">
-                            {person.headline}
-                          </div>
-                          <div className="text-[11px] text-neutral-500 font-mono mt-0.5">
-                            @{person.alias}
+                          <div className="text-xs text-neutral-400 font-mono mt-1">
+                            {`@${person.alias}`}
                           </div>
                         </div>
                       </div>
 
                       {/* Bio */}
-                      <p className="mt-5 text-xs sm:text-sm text-neutral-300 leading-relaxed">
+                      <p className="mt-5 mb-6 text-xs sm:text-sm text-neutral-300 leading-relaxed">
                         {person.bio}
                       </p>
 
-                      {/* Positions */}
-                      <div className="mt-5 space-y-1.5">
-                        {person.positions.map((pos, idx) => (
-                          <div
-                            key={idx}
-                            className="flex items-start gap-2 text-xs text-neutral-400"
-                          >
-                            <Briefcase
-                              size={14}
-                              className="text-neutral-600 shrink-0 mt-0.5"
-                            />
-                            <span>{pos}</span>
-                          </div>
-                        ))}
-                      </div>
-
-                      {/* Skills */}
-                      <div className="mt-5 flex flex-wrap gap-1.5">
-                        {person.skills.map((skill) => (
-                          <span
-                            key={skill}
-                            className={`px-2.5 py-1 text-[11px] rounded-md ${person.color.tag}`}
-                          >
-                            {skill}
-                          </span>
-                        ))}
-                      </div>
-
                       {/* Links */}
-                      <div className="mt-auto pt-5 mt-6 border-t border-neutral-800/60 flex items-center justify-between gap-3">
+                      <div className="mt-auto pt-5 border-t border-neutral-800/60 flex items-center justify-between gap-3">
                         <div className="flex flex-wrap gap-1.5">
                           {person.links.map((link) => {
                             const LinkIcon = link.icon
