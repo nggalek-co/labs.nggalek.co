@@ -284,11 +284,11 @@ function PeoplePage() {
                 <span>Kenalkan Diri via WhatsApp</span>
               </a>
               <a
-                href="mailto:labs@nggalek.co"
+                href="mailto:contact@labs.nggalek.co"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-neutral-900 border border-neutral-800 text-neutral-200 font-medium text-sm hover:bg-neutral-800 hover:text-white transition-colors"
               >
                 <EnvelopeSimple size={20} />
-                <span>Kirim Email ke labs@nggalek.co</span>
+                <span>Kirim Email ke contact@labs.nggalek.co</span>
               </a>
             </div>
           </div>
