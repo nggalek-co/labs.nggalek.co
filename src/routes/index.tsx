@@ -310,7 +310,7 @@ function Home() {
           <div className="max-w-6xl mx-auto px-6 relative z-10">
             <div className="max-w-3xl">
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.12]">
-                Tech Community dari komunitas. AI-native, modern, dan impactful.
+                Tech Community dari Trenggalek. AI-native, modern, dan impactful.
               </h1>
               <p className="mt-6 text-lg sm:text-xl text-neutral-300 leading-relaxed">
                 nggalek.co labs adalah komunitas teknologi dan inovasi yang berakar di
