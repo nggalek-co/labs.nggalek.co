@@ -84,9 +84,9 @@ export function SplitFeatureShowcase({
               <div className="cursor-default rounded-2xl rounded-tl-[4px] bg-neutral-800/90 px-4 py-2.5 text-xs sm:text-[13px] leading-relaxed text-neutral-200 border border-neutral-700/60 shadow-sm">
                 Halo{' '}
                 <span className="font-semibold text-emerald-400">
-                  @nggaleklabs
+                  @nggalekco.labs
                 </span>
-                , bisa deploy sistem transkripsi rapat cerdas tanpa bot pihak ketiga yang aman dan privat?
+                , kepikiran bikin tool yang bisa mencatat hasil rapat otomatis gak?
               </div>
               <motion.div
                 initial={{ opacity: 0, scale: 0 }}
@@ -109,7 +109,7 @@ export function SplitFeatureShowcase({
                 whileHover={{ scale: 1.01, y: -1, transition: S_MICRO }}
                 className="w-fit cursor-default rounded-2xl rounded-tr-[4px] bg-emerald-500 text-neutral-950 font-medium px-4 py-2.5 text-xs sm:text-[13px] leading-relaxed shadow-sm"
               >
-                Beres! Titen (AI transkripsi audio lokal tanpa bot) sudah live di titen.nggalek.co.
+                Menarik! Yuk, kita bikin prototipe bareng pake audio stream.
               </motion.div>
               <motion.div
                 initial={{ opacity: 0, scale: 0.8 }}

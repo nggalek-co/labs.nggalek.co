@@ -1,7 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useState, useMemo } from 'react'
 import {
-  ArrowLeft,
   ArrowUpRight,
   Waveform,
   Storefront,
@@ -13,12 +12,11 @@ import {
   MagnifyingGlass,
   WhatsappLogo,
   EnvelopeSimple,
-  GithubLogo,
-  List,
-  X,
 } from '@phosphor-icons/react'
 import { TiltCard } from '../components/spell/tilt-card'
-import { creators, creatorList, type CreatorId } from '../lib/creators'
+import { SiteFooter } from '../components/site-footer'
+import { SiteHeader } from '../components/site-header'
+import { creators, type CreatorId } from '../lib/creators'
 
 export const Route = createFileRoute('/showcase')({
   component: ShowcasePage,
@@ -63,19 +61,19 @@ const showcaseItems: ShowcaseItem[] = [
     badge: 'Flagship AI Initiative',
     headline: 'AI Meeting Transcription & Audio Intelligence',
     description:
-      'Transkripsi rapat otomatis dan AI meeting summary tanpa bot pihak ketiga yang mengganggu. Mengutamakan pemrosesan audio privat secara lokal di desktop/web serta auto-sync langsung ke Google Docs.',
+      'Transkripsi rapat otomatis dan AI meeting summary tanpa bot pihak ketiga yang mengganggu. Mengutamakan pemrosesan audio di edge untuk desktop/web serta auto-sync langsung ke Google Docs.',
     problem:
       'Bot rapat pihak ketiga kerap mengganggu jalannya meeting, rawan disconnect, dan berisiko membocorkan percakapan strategis ke server cloud eksternal.',
     solution:
-      'Merekam audio langsung via browser/perangkat tanpa mengundang bot, mengeksekusi inferensi model Whisper terkuantisasi secara privat, dan menyinkronkan ringkasan aksi otomatis ke Google Docs.',
+      'Merekam audio langsung via browser/perangkat tanpa mengundang bot, memproses transkripsi di edge, dan menyinkronkan ringkasan aksi otomatis ke Google Docs.',
     highlights: [
       'Zero-bot meeting transcription tanpa interupsi alur rapat',
-      'Inference audio lokal & privat untuk keamanan data sensitif',
+      'Pemrosesan audio berbasis edge untuk respons yang cepat',
       'Ringkasan terstruktur & action items otomatis ke Google Docs',
       'Instalasi instan siap pakai dalam 30 detik di web & desktop',
     ],
-    tags: ['Speech-to-Text', 'Whisper On-Device', 'Privacy-First AI', 'Docs Auto-Sync'],
-    stack: ['React 19', 'Whisper Quantized', 'Cloudflare Workers AI', 'Web Audio API', 'ONNX Runtime'],
+    tags: ['Speech-to-Text', 'Edge Deployment', 'Edge AI', 'Docs Auto-Sync'],
+    stack: ['React 19', 'Cloudflare Workers AI', 'Edge Deployment'],
     creatorIds: ['abid', 'trigus'],
     icon: Waveform,
     color: {
@@ -229,7 +227,6 @@ const showcaseItems: ShowcaseItem[] = [
 function ShowcasePage() {
   const [selectedCategory, setSelectedCategory] = useState<Category>('all')
   const [searchQuery, setSearchQuery] = useState('')
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   const filteredItems = useMemo(() => {
     return showcaseItems.filter((item) => {
@@ -251,173 +248,18 @@ function ShowcasePage() {
   return (
     <div className="min-h-screen bg-neutral-950 text-neutral-100 flex flex-col selection:bg-neutral-800 selection:text-white">
       {/* Navigation Header */}
-      <header className="sticky top-0 z-50 border-b border-neutral-900 bg-neutral-950/80 backdrop-blur-md">
-        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-6">
-            <a
-              href="/"
-              className="flex items-center gap-2.5 group text-neutral-100 font-semibold tracking-tight text-lg"
-            >
-              <img
-                src="/logo.png"
-                alt="nggalek.co labs logo"
-                className="w-9 h-9 object-contain drop-shadow-[0_2px_10px_rgba(16,185,129,0.2)] group-hover:scale-105 transition-transform duration-200"
-              />
-              <div className="flex items-center gap-1.5 leading-none">
-                <span className="text-white font-bold tracking-tight">nggalek.co</span>
-                <span className="text-neutral-500 font-light">/</span>
-                <span className="text-emerald-400 font-mono text-sm font-semibold">labs</span>
-              </div>
-            </a>
-
-            <div className="hidden lg:block h-4 w-px bg-neutral-800" />
-
-            <a
-              href="/"
-              className="hidden lg:inline-flex items-center gap-1.5 text-xs font-mono text-neutral-400 hover:text-white transition-colors whitespace-nowrap shrink-0"
-            >
-              <ArrowLeft size={14} />
-              <span>Kembali ke Beranda</span>
-            </a>
-          </div>
-
-          <nav className="hidden md:flex items-center gap-5 lg:gap-6 xl:gap-8 text-sm text-neutral-400 whitespace-nowrap">
-            <a href="/showcase" className="text-emerald-400 font-semibold transition-colors">
-              Showcase
-            </a>
-            <a href="/people" className="hover:text-neutral-100 transition-colors">
-              People
-            </a>
-            <a href="/#layanan" className="hover:text-neutral-100 transition-colors">
-              Capabilities
-            </a>
-            <a href="/#kontak" className="hover:text-neutral-100 transition-colors">
-              Kontak
-            </a>
-          </nav>
-
-          <div className="hidden md:flex items-center gap-3">
-            <a
-              href="https://wa.me/6281358999660?text=Halo%20nggalek.co%20labs%2C%20saya%20ingin%20diskusi%20tentang%20produk%20showcase"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500 hover:text-neutral-950 transition-colors whitespace-nowrap shrink-0"
-            >
-              <WhatsappLogo size={16} weight="fill" />
-              <span>Diskusi Project</span>
-            </a>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 text-neutral-400 hover:text-white focus:outline-none"
-            aria-label="Toggle menu"
-          >
-            {mobileMenuOpen ? <X size={24} /> : <List size={24} />}
-          </button>
-        </div>
-
-        {mobileMenuOpen && (
-          <div className="md:hidden border-b border-neutral-900 bg-neutral-950 px-6 py-5 space-y-4 text-base">
-            <a
-              href="/"
-              onClick={() => setMobileMenuOpen(false)}
-              className="inline-flex items-center gap-2 text-neutral-300 hover:text-white"
-            >
-              <ArrowLeft size={16} />
-              <span>Kembali ke Beranda</span>
-            </a>
-            <a
-              href="/showcase"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-emerald-400 font-semibold"
-            >
-              Showcase (Semua Karya)
-            </a>
-            <a
-              href="/people"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-neutral-300 hover:text-white"
-            >
-              People
-            </a>
-            <a
-              href="/#layanan"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-neutral-300 hover:text-white"
-            >
-              Capabilities
-            </a>
-            <a
-              href="/#kontak"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-neutral-300 hover:text-white"
-            >
-              Kontak
-            </a>
-          </div>
-        )}
-      </header>
+      <SiteHeader current="showcase" />
 
       <main className="flex-1">
         {/* Showcase Hero Header */}
         <section className="relative pt-16 pb-20 border-b border-neutral-900 overflow-hidden bg-radial-[circle_at_top_center,rgba(16,185,129,0.06),transparent_70%]">
           <div className="max-w-6xl mx-auto px-6 relative z-10">
-            <div className="flex flex-wrap items-center gap-2 mb-4">
-              <span className="px-3 py-1 rounded-full text-xs font-mono font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                Dedicated Portfolio &amp; System Directory
-              </span>
-              <span className="px-3 py-1 rounded-full text-xs font-mono text-neutral-400 bg-neutral-900 border border-neutral-800">
-                5 Active Products
-              </span>
-              <a
-                href="/people"
-                className="px-3 py-1 rounded-full text-xs font-mono text-neutral-300 bg-neutral-900 border border-neutral-800 hover:border-emerald-500/40 hover:text-emerald-300 transition-colors flex items-center gap-2 group/credit"
-              >
-                <span className="flex -space-x-1.5">
-                  {creatorList.map((c) => (
-                    <img
-                      key={c.id}
-                      src={c.avatar}
-                      alt={c.name}
-                      className="w-4.5 h-4.5 rounded-full ring-1 ring-neutral-950 object-cover"
-                    />
-                  ))}
-                </span>
-                <span>
-                  Crafted by <span className="text-white font-semibold">Abid &amp; Trigus</span>
-                </span>
-              </a>
-            </div>
-
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-tight max-w-3xl">
-              Showcase Inisiatif &amp; Produk Digital Komunitas
+              Karya dan eksperimen komunitas
             </h1>
             <p className="mt-4 text-base sm:text-lg text-neutral-300 leading-relaxed max-w-3xl">
-              Koleksi software, platform AI, instrumen civic tech, dan sistem e-commerce yang kami rancang, bangun, dan operasikan secara independen dari Trenggalek untuk memberikan manfaat konkret.
+              Jelajahi produk digital, eksperimen AI, teknologi untuk warga, dan inisiatif yang lahir dari rasa ingin tahu serta kolaborasi komunitas.
             </p>
-
-            {/* Quick Stats Strip */}
-            <div className="mt-10 pt-8 border-t border-neutral-900 grid grid-cols-2 sm:grid-cols-4 gap-6 text-xs font-mono">
-              <div>
-                <span className="text-neutral-500 block text-[11px] mb-0.5">STATUS OPERASI</span>
-                <span className="text-emerald-400 font-semibold text-sm">100% Live in Production</span>
-              </div>
-              <div>
-                <span className="text-neutral-500 block text-[11px] mb-0.5">FILOSOFI RANCANG</span>
-                <span className="text-white font-semibold text-sm">AI-Native &amp; Zero Bloat</span>
-              </div>
-              <div>
-                <span className="text-neutral-500 block text-[11px] mb-0.5">LATENSI WEB</span>
-                <span className="text-sky-400 font-semibold text-sm">Sub-50ms Edge SSR</span>
-              </div>
-              <div>
-                <span className="text-neutral-500 block text-[11px] mb-0.5">SUMBER KARYA</span>
-                <span className="text-amber-400 font-semibold text-sm">Trenggalek Collective</span>
-              </div>
-            </div>
           </div>
         </section>
 
@@ -488,7 +330,7 @@ function ShowcasePage() {
 
         {/* Detailed Showcase Cards List */}
         <section className="py-16">
-          <div className="max-w-6xl mx-auto px-6 space-y-12">
+          <div className="max-w-6xl mx-auto px-6 space-y-6">
             {filteredItems.length === 0 ? (
               <div className="text-center py-20 border border-dashed border-neutral-800 rounded-2xl p-8">
                 <div className="w-12 h-12 rounded-xl bg-neutral-900 text-neutral-500 flex items-center justify-center mx-auto mb-4">
@@ -521,19 +363,19 @@ function ShowcasePage() {
                     className="rounded-2xl overflow-hidden"
                   >
                     <div
-                      className={`rounded-2xl border border-neutral-800 bg-gradient-to-br ${item.color.cardBg} p-6 sm:p-10 ${item.color.borderHover} transition-all duration-300 ${item.color.glow}`}
+                      className={`rounded-2xl border border-neutral-800 bg-gradient-to-br ${item.color.cardBg} p-5 sm:p-6 ${item.color.borderHover} transition-all duration-300 ${item.color.glow}`}
                     >
                       {/* Top Header of Showcase Item */}
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-neutral-800/80">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-neutral-800/80">
                         <div className="flex items-center gap-4">
                           <div
-                            className={`w-12 h-12 rounded-xl shrink-0 ${item.color.iconBox} flex items-center justify-center`}
+                            className={`w-10 h-10 rounded-xl shrink-0 ${item.color.iconBox} flex items-center justify-center`}
                           >
-                            <IconComponent size={26} weight="regular" />
+                            <IconComponent size={22} weight="regular" />
                           </div>
                           <div>
                             <div className="flex items-center gap-2.5 flex-wrap">
-                              <h2 className="text-xl sm:text-2xl font-bold font-mono text-white tracking-tight">
+                              <h2 className="text-lg sm:text-xl font-bold font-mono text-white tracking-tight">
                                 {item.name}
                               </h2>
                               <span
@@ -562,18 +404,18 @@ function ShowcasePage() {
                       </div>
 
                       {/* Headline & Overview */}
-                      <div className="mt-6">
-                        <h3 className="text-xl sm:text-2xl font-semibold text-neutral-100 leading-snug">
+                      <div className="mt-4">
+                        <h3 className="text-lg sm:text-xl font-semibold text-neutral-100 leading-snug">
                           {item.headline}
                         </h3>
-                        <p className="mt-3 text-sm sm:text-base text-neutral-300 leading-relaxed max-w-4xl">
+                        <p className="mt-2 text-sm text-neutral-300 leading-relaxed max-w-4xl">
                           {item.description}
                         </p>
                       </div>
 
                       {/* Problem vs Solution Split */}
-                      <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div className="p-5 rounded-xl bg-neutral-950/80 border border-neutral-800/80">
+                      <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <div className="p-4 rounded-xl bg-neutral-950/80 border border-neutral-800/80">
                           <div className="text-xs font-mono uppercase tracking-wider text-rose-400 font-semibold mb-2 flex items-center gap-1.5">
                             <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
                             Tantangan &amp; Masalah Riil
@@ -583,7 +425,7 @@ function ShowcasePage() {
                           </p>
                         </div>
 
-                        <div className="p-5 rounded-xl bg-neutral-950/80 border border-neutral-800/80">
+                        <div className="p-4 rounded-xl bg-neutral-950/80 border border-neutral-800/80">
                           <div className="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold mb-2 flex items-center gap-1.5">
                             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                             Solusi Rekayasa &amp; Inovasi
@@ -595,10 +437,10 @@ function ShowcasePage() {
                       </div>
 
                       {/* Highlights & Tech Stack Grid */}
-                      <div className="mt-6 pt-6 border-t border-neutral-800/80 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                        {/* Capabilities Highlights (7 cols) */}
+                      <div className="mt-5 pt-5 border-t border-neutral-800/80 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                        {/* Bidang Eksplorasi Highlights (7 cols) */}
                         <div className="lg:col-span-7 space-y-2.5">
-                          <div className="text-[11px] font-mono uppercase tracking-wider text-neutral-400 mb-2">
+                          <div className="text-[11px] font-mono uppercase tracking-wider text-neutral-400 mb-1.5">
                             KEMAMPUAN UTAMA SISTEM:
                           </div>
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -620,7 +462,7 @@ function ShowcasePage() {
 
                         {/* Tech Stack Pills (5 cols) */}
                         <div className="lg:col-span-5 space-y-2">
-                          <div className="text-[11px] font-mono uppercase tracking-wider text-neutral-400 mb-2">
+                          <div className="text-[11px] font-mono uppercase tracking-wider text-neutral-400 mb-1.5">
                             ARSITEKTUR &amp; TECH STACK:
                           </div>
                           <div className="flex flex-wrap gap-1.5">
@@ -637,7 +479,7 @@ function ShowcasePage() {
                       </div>
 
                       {/* Bottom Footer Tags + Creator Credit */}
-                      <div className="mt-6 pt-5 border-t border-neutral-800/60 flex flex-wrap items-center justify-between gap-4">
+                      <div className="mt-4 pt-4 border-t border-neutral-800/60 flex flex-wrap items-center justify-between gap-4">
                         <div className="flex flex-wrap gap-2">
                           {item.tags.map((tag) => (
                             <span
@@ -695,10 +537,10 @@ function ShowcasePage() {
               <Sparkle size={28} />
             </div>
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-              Punya Kebutuhan Sistem atau Inisiatif Serupa?
+              Punya ide untuk kita eksplorasi bersama?
             </h2>
             <p className="mt-4 text-base text-neutral-400 leading-relaxed max-w-2xl mx-auto">
-              Kami siap bermitra sebagai technical partner untuk mendesain arsitektur, mengembangkan aplikasi web/AI, hingga deployment produksi skala riil.
+              Ceritakan ide, kebutuhan di sekitarmu, atau karya yang ingin kamu bangun. Mari berbagi pengalaman dan berkolaborasi.
             </p>
 
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -709,7 +551,7 @@ function ShowcasePage() {
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-emerald-500 text-neutral-950 font-semibold text-sm hover:bg-emerald-400 transition-colors shadow-lg shadow-emerald-500/10"
               >
                 <WhatsappLogo size={20} weight="fill" />
-                <span>Konsultasi Cepat via WhatsApp</span>
+                <span>Diskusi via WhatsApp</span>
               </a>
               <a
                 href="mailto:labs@nggalek.co"
@@ -724,71 +566,7 @@ function ShowcasePage() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-neutral-900 bg-neutral-950 py-12 text-sm text-neutral-400">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-neutral-900">
-            <div className="flex items-center gap-3.5">
-              <img
-                src="/logo.png"
-                alt="nggalek.co labs"
-                className="w-11 h-11 object-contain drop-shadow-[0_2px_12px_rgba(16,185,129,0.2)]"
-              />
-              <div>
-                <div className="flex items-center gap-1.5 text-white font-bold text-base leading-none">
-                  <span>nggalek.co</span>
-                  <span className="text-neutral-500 font-light">/</span>
-                  <span className="text-emerald-400 font-mono text-sm font-semibold">labs</span>
-                </div>
-                <p className="mt-1.5 text-xs text-neutral-500 max-w-md">
-                  AI-native community software agency dari Trenggalek, Jawa Timur.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-6 text-xs font-medium text-neutral-400">
-              <a href="/" className="hover:text-neutral-200 transition-colors">
-                Beranda
-              </a>
-              <a href="/#karya" className="hover:text-neutral-200 transition-colors">
-                Featured Works
-              </a>
-              <a href="/showcase" className="text-emerald-400 hover:text-emerald-300 transition-colors">
-                Showcase
-              </a>
-              <a href="/people" className="hover:text-neutral-200 transition-colors">
-                People
-              </a>
-              <a href="/#layanan" className="hover:text-neutral-200 transition-colors">
-                Capabilities
-              </a>
-              <a href="/#prinsip" className="hover:text-neutral-200 transition-colors">
-                Prinsip
-              </a>
-              <a href="/#kontak" className="hover:text-neutral-200 transition-colors">
-                Kontak
-              </a>
-              <a
-                href="https://github.com/nggalek-co/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-white transition-colors inline-flex items-center gap-1.5 text-neutral-500"
-              >
-                <GithubLogo size={14} />
-                <span>GitHub</span>
-              </a>
-            </div>
-          </div>
-
-          <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
-            <div>
-              &copy; {new Date().getFullYear()} nggalek.co labs. Dibangun bersama komunitas Trenggalek.
-            </div>
-            <div className="font-mono text-[11px] text-neutral-600">
-              Craftsmanship • Impact • Open Web
-            </div>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   )
 }
