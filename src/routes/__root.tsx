@@ -15,12 +15,12 @@ export const Route = createRootRoute({
         content: 'width=device-width, initial-scale=1',
       },
       {
-        title: 'nggalek.co labs — AI-Native Community Software Agency',
+        title: 'nggalek.co labs — Komunitas Teknologi & Inovasi',
       },
       {
         name: 'description',
         content:
-          'Software agency AI-native dan digital product studio dari komunitas Trenggalek. Kami build dan maintain titen.nggalek.co, pasarlokal.com, kabartrenggalek.com, tilik.nggalek.co, dan nggalek.co.',
+          'Komunitas teknologi dan inovasi yang berakar di Trenggalek. Ruang belajar, bereksperimen, berbagi pengetahuan, dan berkarya bersama.',
       },
       {
         name: 'theme-color',
@@ -28,12 +28,12 @@ export const Route = createRootRoute({
       },
       {
         property: 'og:title',
-        content: 'nggalek.co labs — AI-Native Community Software Agency',
+        content: 'nggalek.co labs — Komunitas Teknologi & Inovasi',
       },
       {
         property: 'og:description',
         content:
-          'Software agency AI-native dari komunitas Trenggalek, dibangun untuk produk digital yang impactful.',
+          'Ruang belajar, bereksperimen, dan berkarya bersama dari Trenggalek.',
       },
       {
         property: 'og:type',

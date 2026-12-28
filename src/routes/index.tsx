@@ -1,30 +1,30 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { useState } from 'react'
 import {
   ArrowRight,
   ArrowUpRight,
-  Waveform,
-  Code,
-  PaintBrushBroad,
   Buildings,
-  UsersThree,
-  ShieldCheck,
-  CheckCircle,
-  Copy,
-  Check,
-  EnvelopeSimple,
-  GithubLogo,
-  WhatsappLogo,
-  List,
-  X,
-  Sparkle,
   CaretRight,
+  Check,
+  CheckCircle,
+  Code,
+  Copy,
+  EnvelopeSimple,
   GitBranch,
+  GithubLogo,
+  PaintBrushBroad,
+  ShieldCheck,
+  Sparkle,
   Storefront,
+  UsersThree,
+  Waveform,
+  WhatsappLogo,
 } from '@phosphor-icons/react'
+import { createFileRoute } from '@tanstack/react-router'
+import { useState } from 'react'
+import { SplitFeatureShowcase } from '../components/ruixen/split-feature-showcase'
+import { SiteFooter } from '../components/site-footer'
+import { SiteHeader } from '../components/site-header'
 import AnimatedGradient from '../components/spell/animated-gradient'
 import { TiltCard } from '../components/spell/tilt-card'
-import { SplitFeatureShowcase } from '../components/ruixen/split-feature-showcase'
 
 export const Route = createFileRoute('/')({ component: Home })
 
@@ -54,11 +54,11 @@ const projects: Project[] = [
     url: 'https://titen.nggalek.co',
     headline: 'AI Meeting Transcription & Intelligence',
     description:
-      'Transkripsi rapat otomatis dan AI meeting summary tanpa bot pihak ketiga yang mengganggu. Mengutamakan pemrosesan audio privat secara lokal di desktop/web serta auto-sync langsung ke Google Docs.',
-    tags: ['AI Speech-to-Text', 'No-Bot Meeting', 'Local & Private Audio', 'Desktop & Web'],
+      'Transkripsi rapat otomatis dan AI meeting summary tanpa bot pihak ketiga yang mengganggu. Mengutamakan pemrosesan audio di edge untuk desktop/web serta auto-sync langsung ke Google Docs.',
+    tags: ['AI Speech-to-Text', 'No-Bot Meeting', 'Edge Deployment', 'Desktop & Web'],
     icon: Waveform,
     previewType: 'titen',
-    meta: 'AI Platform • Local & Private Audio',
+    meta: 'AI Platform • Edge Deployment',
     color: {
       cardBg: 'from-purple-950/25 via-neutral-900/60 to-neutral-950',
       borderHover: 'hover:border-purple-500/50',
@@ -112,18 +112,18 @@ interface ServiceDetail {
 const serviceDetails: Record<ServiceKey, ServiceDetail> = {
   ai: {
     id: 'ai',
-    title: 'AI-Native Systems & Audio Intelligence',
+    title: 'AI & Audio Intelligence',
     subtitle: 'Kecerdasan Buatan Terapan & Speech AI',
-    tagline: 'Mengintegrasikan model AI langsung ke alur kerja fungsional dengan privasi data lokal tanpa bot pihak ketiga.',
+    tagline: 'Mengintegrasikan model AI langsung ke alur kerja fungsional dengan privasi data tanpa bot pihak ketiga.',
     description:
-      'Kami bukan sekadar membungkus API generik; kami merancang pipeline AI end-to-end yang mengutamakan privasi, zero data leakage, latensi ultra-rendah, serta integrasi mulus dengan ekosistem kerja tim.',
+      'Kami mengeksplorasi pemrosesan bahasa dan suara, model lokal, serta integrasi AI ke dalam kegiatan sehari-hari dengan memperhatikan privasi.',
     deliverables: [
-      'Speech-to-Text & Transkripsi Cerdas (Whisper on-device & edge)',
+      'Speech-to-Text & Transkripsi Cerdas dengan edge deployment',
       'AI Meeting Intelligence tanpa bot pihak ketiga yang mengganggu',
-      'Automated Action Items & Instant Sync ke Google Docs / Notion',
-      'Knowledge Base & Local Semantic Search (RAG terisolasi)',
+      'Automated Action Items & Instant Sync ke Google Docs',
+      'Chat dengan transkrip rapat & ringkasan berbasis AI',
     ],
-    stack: ['Whisper', 'ONNX Runtime', 'Cloudflare Workers AI', 'Vector DB', 'PyTorch'],
+    stack: ['Edge Deployment', 'Cloudflare Workers AI', 'Speech-to-Text'],
     highlights: [
       {
         title: 'Zero-Bot Audio Capture',
@@ -131,9 +131,9 @@ const serviceDetails: Record<ServiceKey, ServiceDetail> = {
           'Merekam dan mentranskripsi rapat langsung dari audio sistem/mikrofon tanpa perlu mengundang bot meeting yang canggung.',
       },
       {
-        title: 'Local & Private Audio Inference',
+        title: 'Edge Audio Processing',
         description:
-          'Pemrosesan suara dijalankan secara lokal di perangkat untuk menjaga kerahasiaan percakapan strategis dan data sensitif.',
+          'Pemrosesan suara dijalankan di edge agar respons cepat dan percakapan strategis tetap terjaga.',
       },
       {
         title: 'Automated Action Items & Docs Sync',
@@ -149,39 +149,39 @@ const serviceDetails: Record<ServiceKey, ServiceDetail> = {
   },
   web: {
     id: 'web',
-    title: 'High-Performance Full-Stack Web',
-    subtitle: 'Arsitektur Web Modern & Serverless Edge',
-    tagline: 'Web applications yang super cepat, ringan, dan tangguh di koneksi seluler maupun jaringan publik terbatas.',
+    title: 'Sistem Informasi & Aplikasi Web',
+    subtitle: 'Dashboard, Pengelolaan Data & Web Modern',
+    tagline: 'Membangun sistem informasi yang ringan, mudah dipakai, dan bisa diandalkan di berbagai kondisi jaringan.',
     description:
-      'Kami membangun arsitektur modern menggunakan React 19, TanStack Start, dan TypeScript dengan render serverless edge, zero-bloat runtime, serta skor Core Web Vitals 100/100.',
+      'Kami membangun sistem informasi dengan dashboard, pengelolaan data, dan aplikasi web yang mudah dirawat, dengan arsitektur modern berbasis cloud.',
     deliverables: [
-      'Full-Stack Web Apps berbasis React 19, TanStack Start & TypeScript',
-      'Edge SSR & Static Generation dengan respon sub-50ms',
-      'Progressive Web Apps (PWA) dengan offline-first capability',
-      'Type-safe API & end-to-end schema validation',
+      'Dashboard dan panel admin berbasis web modern',
+      'Validasi input di setiap endpoint API',
+      'Autentikasi dan kontrol akses per request',
+      'Penyimpanan offline dan sinkronisasi ulang (PWA)',
     ],
-    stack: ['React 19', 'TanStack Start', 'TypeScript', 'Tailwind CSS v4', 'Cloudflare Edge'],
+    stack: ['Dashboard', 'PWA', 'REST API', 'Cloud Database'],
     highlights: [
       {
-        title: 'Sub-50ms Edge Response',
+        title: 'Dashboard Operasional',
         description:
-          'Deployment terdistribusi di edge network global memastikan halaman diakses instan dari jaringan seluler apa pun.',
+          'Data penting ditampilkan dalam dashboard yang mudah dibaca, untuk admin maupun pengguna.',
       },
       {
-        title: '100/100 Core Web Vitals',
+        title: 'Validasi & Akses Terjaga',
         description:
-          'Optimasi bundle agresif dengan bobot payload minimal, zero layout shift, dan rendering super mulus.',
+          'Setiap input divalidasi dan setiap akses diperiksa di sisi server, sehingga data tetap konsisten.',
       },
       {
-        title: 'Bebas Iklan & Distraksi',
+        title: 'Akses Saat Koneksi Lemah',
         description:
-          'Arsitektur pembaca konten yang bersih tanpa script tracker pihak ketiga yang memperlambat browser.',
+          'Aplikasi PWA tetap bisa dipakai saat jaringan tidak stabil, dan data dikirim ulang ketika koneksi kembali.',
       },
     ],
     liveReference: {
-      label: 'Digital Publishing',
-      name: 'kabartrenggalek.com',
-      url: 'https://kabartrenggalek.com',
+      label: 'Katalog & Pesanan Online',
+      name: 'pasarlokal.com',
+      url: 'https://pasarlokal.com',
     },
   },
   design: {
@@ -223,7 +223,7 @@ const serviceDetails: Record<ServiceKey, ServiceDetail> = {
   },
   civic: {
     id: 'civic',
-    title: 'Civic Tech & Public Information Systems',
+    title: 'Civic Tech & Open Data',
     subtitle: 'Teknologi Terbuka untuk Kepentingan Warga',
     tagline: 'Portal keterbukaan data dan sistem layanan publik yang transparan, mudah diakses, dan berdaya guna.',
     description:
@@ -261,12 +261,11 @@ const serviceDetails: Record<ServiceKey, ServiceDetail> = {
 }
 
 function Home() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [copiedEmail, setCopiedEmail] = useState(false)
   const [activeService, setActiveService] = useState<ServiceKey>('ai')
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText('labs@nggalek.co')
+    navigator.clipboard.writeText('contact@labs.nggalek.co')
     setCopiedEmail(true)
     setTimeout(() => setCopiedEmail(false), 2500)
   }
@@ -276,144 +275,7 @@ function Home() {
   return (
     <div className="min-h-screen bg-neutral-950 text-neutral-100 flex flex-col selection:bg-neutral-800 selection:text-white">
       {/* Navigation */}
-      <header className="sticky top-0 z-50 border-b border-neutral-900 bg-neutral-950/80 backdrop-blur-md">
-        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-          <a
-            href="/"
-            className="flex items-center gap-2.5 group text-neutral-100 font-semibold tracking-tight text-lg"
-          >
-            <img
-              src="/logo.png"
-              alt="nggalek.co labs logo"
-              className="w-9 h-9 object-contain drop-shadow-[0_2px_10px_rgba(16,185,129,0.2)] group-hover:scale-105 transition-transform duration-200"
-            />
-            <div className="flex items-center gap-1.5 leading-none">
-              <span className="text-white font-bold tracking-tight">nggalek.co</span>
-              <span className="text-neutral-500 font-light">/</span>
-              <span className="text-emerald-400 font-mono text-sm font-semibold">labs</span>
-            </div>
-          </a>
-
-          <nav className="hidden md:flex items-center gap-8 text-sm text-neutral-400">
-            <a
-              href="#karya"
-              className="hover:text-neutral-100 transition-colors"
-            >
-              Works
-            </a>
-            <a
-              href="/showcase"
-              className="text-emerald-400 font-medium hover:text-emerald-300 transition-colors inline-flex items-center gap-1.5"
-            >
-              <span>Showcase</span>
-              <span className="px-1.5 py-0.5 text-[10px] uppercase font-mono rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
-                All
-              </span>
-            </a>
-            <a
-              href="#alur"
-              className="hover:text-neutral-100 transition-colors"
-            >
-              Alur Kerja
-            </a>
-            <a
-              href="#layanan"
-              className="hover:text-neutral-100 transition-colors"
-            >
-              Capabilities
-            </a>
-            <a
-              href="#prinsip"
-              className="hover:text-neutral-100 transition-colors"
-            >
-              Prinsip
-            </a>
-            <a
-              href="#kontak"
-              className="hover:text-neutral-100 transition-colors"
-            >
-              Kontak
-            </a>
-          </nav>
-
-          <div className="hidden md:flex items-center gap-4">
-            <a
-              href="#kontak"
-              className="inline-flex items-center justify-center px-4 py-2 text-sm font-medium rounded-lg bg-neutral-100 text-neutral-950 hover:bg-neutral-200 transition-colors"
-            >
-              Mulai Project
-            </a>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 text-neutral-400 hover:text-white focus:outline-none"
-            aria-label="Toggle menu"
-          >
-            {mobileMenuOpen ? <X size={24} /> : <List size={24} />}
-          </button>
-        </div>
-
-        {mobileMenuOpen && (
-          <div className="md:hidden border-b border-neutral-900 bg-neutral-950 px-6 py-5 space-y-4 text-base">
-            <a
-              href="#karya"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-neutral-300 hover:text-white"
-            >
-              Works
-            </a>
-            <a
-              href="/showcase"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center justify-between text-emerald-400 font-medium hover:text-emerald-300"
-            >
-              <span>Showcase (Semua Karya)</span>
-              <span className="px-1.5 py-0.5 text-[10px] uppercase font-mono rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
-                5+ Inisiatif
-              </span>
-            </a>
-            <a
-              href="#alur"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-neutral-300 hover:text-white"
-            >
-              Alur Kerja
-            </a>
-            <a
-              href="#layanan"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-neutral-300 hover:text-white"
-            >
-              Capabilities
-            </a>
-            <a
-              href="#prinsip"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-neutral-300 hover:text-white"
-            >
-              Prinsip
-            </a>
-            <a
-              href="#kontak"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-neutral-300 hover:text-white"
-            >
-              Kontak
-            </a>
-            <div className="pt-2">
-              <a
-                href="#kontak"
-                onClick={() => setMobileMenuOpen(false)}
-                className="block text-center w-full px-4 py-2.5 rounded-lg bg-neutral-100 text-neutral-950 font-medium text-sm"
-              >
-                Mulai Project
-              </a>
-            </div>
-          </div>
-        )}
-      </header>
+      <SiteHeader />
 
       <main className="flex-1">
         {/* Hero Section with Spell.sh Animated Gradient - STRICTLY NO EYEBROW */}
@@ -447,59 +309,41 @@ function Home() {
 
           <div className="max-w-6xl mx-auto px-6 relative z-10">
             <div className="max-w-3xl">
-              <div className="mb-6">
-                <img
-                  src="/logo.png"
-                  alt="nggalek.co labs mascot"
-                  className="w-12 h-12 object-contain drop-shadow-[0_4px_12px_rgba(16,185,129,0.2)]"
-                />
-              </div>
-
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.12]">
-                Software agency dari komunitas. AI-native, modern, dan impactful.
+                Tech Community dari Trenggalek. AI-native, modern, dan impactful.
               </h1>
               <p className="mt-6 text-lg sm:text-xl text-neutral-300 leading-relaxed">
-                nggalek.co labs adalah software agency dan digital product studio
-                berbasis komunitas Trenggalek yang AI-native dari akarnya. Kami
-                memadukan modern AI workflows dengan engineering yang solid untuk
-                build platform publik, sistem informasi, dan produk digital yang
-                menjawab kebutuhan riil.
+                nggalek.co labs adalah komunitas teknologi dan inovasi yang berakar di
+                Trenggalek. Kami mempertemukan orang-orang dari berbagai latar belakang
+                untuk berbagi pengetahuan, mengeksplorasi teknologi dan produk digital yang menjawab kebutuhan riil.
               </p>
 
               <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
                 <a
-                  href="#karya"
+                  href="#kontak"
                   className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-neutral-100 text-neutral-950 font-medium text-sm hover:bg-neutral-200 transition-colors shadow-lg shadow-black/20"
                 >
-                  <span>Lihat Featured Works</span>
+                  <span>Gabung Komunitas</span>
                   <ArrowRight size={18} />
                 </a>
                 <a
-                  href="#layanan"
+                  href="#karya"
                   className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-neutral-900/80 backdrop-blur-md border border-neutral-800 text-neutral-200 font-medium text-sm hover:bg-neutral-800 hover:text-white transition-colors"
                 >
                   <Sparkle size={18} className="text-emerald-400" />
-                  <span>Jelajahi Capabilities</span>
+                  <span>Jelajahi Karya</span>
                 </a>
               </div>
             </div>
 
             {/* Metrics & Context Band - NO EYEBROW */}
-            <div className="mt-20 pt-10 border-t border-neutral-900/80 grid grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="mt-20 pt-10 border-t border-neutral-900/80 grid grid-cols-1 sm:grid-cols-3 gap-8">
               <div>
                 <div className="text-3xl font-bold tracking-tight text-emerald-400 font-mono">
                   AI-Native
                 </div>
                 <div className="mt-1 text-sm text-neutral-400">
-                  AI-first workflows & intelligent products
-                </div>
-              </div>
-              <div>
-                <div className="text-3xl font-bold tracking-tight text-white font-mono">
-                  4+
-                </div>
-                <div className="mt-1 text-sm text-neutral-400">
-                  Live public products yang aktif dirawat
+                  Eksplorasi kecerdasan buatan
                 </div>
               </div>
               <div>
@@ -507,7 +351,7 @@ function Home() {
                   100%
                 </div>
                 <div className="mt-1 text-sm text-neutral-400">
-                  Community-driven dari Trenggalek
+                  Community driven dari Trenggalek
                 </div>
               </div>
               <div>
@@ -515,9 +359,27 @@ function Home() {
                   Modern
                 </div>
                 <div className="mt-1 text-sm text-neutral-400">
-                  Edge web architecture & cloud scale
+                  Eksperimen teknologi modern dan cloud-scale
                 </div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="tentang" className="py-20 border-b border-neutral-900">
+          <div className="max-w-6xl mx-auto px-6">
+            <div className="max-w-3xl">
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">Mengapa kami ada</h2>
+              <p className="mt-4 text-base sm:text-lg text-neutral-400 leading-relaxed">
+                Inovasi bisa tumbuh dari mana saja. Trenggalek memiliki banyak
+                orang dengan gagasan, kemampuan, dan rasa ingin tahu yang bisa berkembang bersama melalui kolaborasi.
+              </p>
+              <p className="mt-4 text-base sm:text-lg text-neutral-400 leading-relaxed">
+                nggalek.co labs hadir sebagai ruang untuk mempertemukan potensi tersebut.
+              </p>
+              <a href="/people" className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-emerald-400 hover:text-emerald-300">
+                Kenali komunitas kami <ArrowRight size={16} />
+              </a>
             </div>
           </div>
         </section>
@@ -528,17 +390,17 @@ function Home() {
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
               <div className="max-w-2xl">
                 <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
-                  Featured Works & Flagship Initiatives
+                  Karya dan Inisiatif
                 </h2>
                 <p className="mt-4 text-base sm:text-lg text-neutral-400 leading-relaxed">
-                  Dua karya unggulan yang kami inisiasi, rancang, dan rawat mandiri: platform transkripsi rapat berbasis on-device AI dan sistem toko online instan terintegrasi WhatsApp &amp; Google Sheets.
+                  Beberapa contoh karya yang lahir dari eksplorasi dan kolaborasi komunitas.
                 </p>
               </div>
               <a
                 href="/showcase"
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-neutral-800 bg-neutral-900/60 hover:bg-neutral-800 text-emerald-400 hover:text-emerald-300 text-sm font-medium transition-all group shrink-0"
               >
-                <span>Lihat Semua Showcase (5+ Inisiatif)</span>
+                <span>Lihat Semua Karya</span>
                 <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
               </a>
             </div>
@@ -613,7 +475,7 @@ function Home() {
                               <div className="grid grid-cols-3 gap-2 pt-2 border-t border-neutral-900 text-neutral-300">
                                 <div>
                                   <span className="text-neutral-500 block text-[10px]">Privasi</span>
-                                  Audio Privat Lokal
+                                  Edge Deployment
                                 </div>
                                 <div>
                                   <span className="text-neutral-500 block text-[10px]">Sinkronisasi</span>
@@ -639,7 +501,7 @@ function Home() {
                               <div className="grid grid-cols-3 gap-2 pt-2 border-t border-neutral-900 text-neutral-300">
                                 <div>
                                   <span className="text-neutral-500 block text-[10px]">Backend</span>
-                                  100% Google Sheets
+                                  Lokal Google Sheets
                                 </div>
                                 <div>
                                   <span className="text-neutral-500 block text-[10px]">Checkout</span>
@@ -689,7 +551,7 @@ function Home() {
                 href="/showcase"
                 className="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-neutral-100 text-neutral-950 hover:bg-neutral-200 text-sm font-semibold transition-colors shadow-lg"
               >
-                <span>Buka Showcase Page</span>
+                <span>Jelajahi Showcase</span>
                 <ArrowRight size={16} />
               </a>
             </div>
@@ -701,20 +563,19 @@ function Home() {
           <div className="max-w-6xl mx-auto px-6">
             <div className="max-w-2xl mb-12">
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
-                Alur Kerja & Ekosistem Terbuka
+                Apa yang kami lakukan
               </h2>
               <p className="mt-4 text-base sm:text-lg text-neutral-400 leading-relaxed">
-                Bagaimana kami mendengarkan aspirasi warga, merespons kebutuhan
-                sistem informasi lokal, dan merawat platform digital bersama tim
-                komunitas.
+                Kami belajar bersama, menguji gagasan, membangun produk, berbagi pengetahuan,
+                dan berkolaborasi lintas disiplin.
               </p>
             </div>
 
             <SplitFeatureShowcase
-              leftTitle="Dialog Terbuka dengan Komunitas."
-              leftDescription="Ngobrol langsung dengan warga dan inisiator lokal buat memetakan kebutuhan riil, lalu dieksekusi jadi software tanpa birokrasi berbelit."
-              rightTitle="AI-Native & Production-Ready."
-              rightDescription="Menggabungkan kecerdasan AI modern dengan standar engineering tinggi untuk melahirkan sistem yang cepat, tangguh, dan gampang dirawat."
+              leftTitle="Belajar dan berdiskusi."
+              leftDescription="Bertukar cerita dengan warga dan sesama anggota, memahami kebutuhan, serta menemukan gagasan untuk dicoba."
+              rightTitle="Bereksperimen dan berkarya."
+              rightDescription="Menguji ide melalui prototipe, membangun produk yang berguna, dan membagikan pembelajaran dari prosesnya."
             />
           </div>
         </section>
@@ -724,12 +585,11 @@ function Home() {
           <div className="max-w-6xl mx-auto px-6">
             <div className="max-w-3xl">
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
-                Services & Engineering Capabilities
+                Bidang Eksplorasi
               </h2>
               <p className="mt-4 text-base sm:text-lg text-neutral-400 leading-relaxed">
-                Bukan sekadar agensi lepas tangan. Kami bekerja sebagai technical
-                partner yang mengurus software dari konsep, arsitektur data,
-                integrasi AI, sampai live deployment di serverless edge.
+                Dari kecerdasan buatan hingga teknologi untuk warga, kami belajar
+                melalui eksperimen, berbagi pengalaman, dan membangun produk bersama.
               </p>
             </div>
 
@@ -748,8 +608,8 @@ function Home() {
                 {
                   key: 'web' as ServiceKey,
                   icon: Code,
-                  label: 'Modern Full-Stack',
-                  shortDesc: 'React 19 & Edge Deploys',
+                  label: 'Sistem Informasi',
+                  shortDesc: 'Dashboard, Data & Web Modern',
                   activeClass: 'border-sky-500/80 bg-gradient-to-br from-sky-950/50 via-neutral-900 to-neutral-950 shadow-[0_0_25px_rgba(14,165,233,0.18)]',
                   activeIcon: 'bg-sky-500/20 text-sky-400 border-sky-500/30',
                   activeCaret: 'text-sky-400',
@@ -780,27 +640,24 @@ function Home() {
                     key={tab.key}
                     type="button"
                     onClick={() => setActiveService(tab.key)}
-                    className={`p-4 rounded-xl text-left border transition-all cursor-pointer flex flex-col justify-between gap-3 ${
-                      isActive
-                        ? tab.activeClass
-                        : 'bg-neutral-900/30 border-neutral-800/80 hover:border-neutral-700 hover:bg-neutral-900/60'
-                    }`}
+                    className={`p-4 rounded-xl text-left border transition-all cursor-pointer flex flex-col justify-between gap-3 ${isActive
+                      ? tab.activeClass
+                      : 'bg-neutral-900/30 border-neutral-800/80 hover:border-neutral-700 hover:bg-neutral-900/60'
+                      }`}
                   >
                     <div className="flex items-center justify-between">
                       <div
-                        className={`w-9 h-9 rounded-lg flex items-center justify-center border ${
-                          isActive
-                            ? tab.activeIcon
-                            : 'bg-neutral-800 text-neutral-400 border-transparent'
-                        }`}
+                        className={`w-9 h-9 rounded-lg flex items-center justify-center border ${isActive
+                          ? tab.activeIcon
+                          : 'bg-neutral-800 text-neutral-400 border-transparent'
+                          }`}
                       >
                         <IconComponent size={20} weight={isActive ? 'bold' : 'regular'} />
                       </div>
                       <CaretRight
                         size={16}
-                        className={`transition-transform ${
-                          isActive ? `${tab.activeCaret} rotate-90` : 'text-neutral-600'
-                        }`}
+                        className={`transition-transform ${isActive ? `${tab.activeCaret} rotate-90` : 'text-neutral-600'
+                          }`}
                       />
                     </div>
                     <div>
@@ -813,15 +670,14 @@ function Home() {
             </div>
 
             {/* Active Service Detailed Console */}
-            <div className={`mt-8 rounded-2xl border p-8 sm:p-10 transition-all duration-300 ${
-              activeService === 'ai'
-                ? 'border-purple-500/30 bg-gradient-to-br from-purple-950/20 via-neutral-900/60 to-neutral-950'
-                : activeService === 'web'
-                  ? 'border-sky-500/30 bg-gradient-to-br from-sky-950/20 via-neutral-900/60 to-neutral-950'
-                  : activeService === 'design'
-                    ? 'border-pink-500/30 bg-gradient-to-br from-pink-950/20 via-neutral-900/60 to-neutral-950'
-                    : 'border-amber-500/30 bg-gradient-to-br from-amber-950/20 via-neutral-900/60 to-neutral-950'
-            }`}>
+            <div className={`mt-8 rounded-2xl border p-8 sm:p-10 transition-all duration-300 ${activeService === 'ai'
+              ? 'border-purple-500/30 bg-gradient-to-br from-purple-950/20 via-neutral-900/60 to-neutral-950'
+              : activeService === 'web'
+                ? 'border-sky-500/30 bg-gradient-to-br from-sky-950/20 via-neutral-900/60 to-neutral-950'
+                : activeService === 'design'
+                  ? 'border-pink-500/30 bg-gradient-to-br from-pink-950/20 via-neutral-900/60 to-neutral-950'
+                  : 'border-amber-500/30 bg-gradient-to-br from-amber-950/20 via-neutral-900/60 to-neutral-950'
+              }`}>
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
                 {/* Left side: Narrative & Deliverables */}
                 <div className="lg:col-span-7 space-y-6">
@@ -842,7 +698,7 @@ function Home() {
 
                   <div className="pt-4 border-t border-neutral-800/80">
                     <div className="text-xs font-mono text-neutral-400 mb-3">
-                      APA SAJA YANG KAMI KERJAKAN & DELIVER:
+                      HAL YANG KAMI EKSPLORASI
                     </div>
                     <ul className="space-y-2.5">
                       {currentService.deliverables.map((item, idx) => (
@@ -892,15 +748,15 @@ function Home() {
 
                   {activeService === 'ai' && (
                     <div className="space-y-3 leading-relaxed">
-                      <div className="text-neutral-500">// AI-native local speech intelligence pipeline</div>
+                      <div className="text-neutral-500">// AI-native edge speech intelligence pipeline</div>
                       <div>
                         <span className="text-purple-400">const</span>{' '}
                         <span className="text-white">titenCore</span> ={' '}
                         <span className="text-purple-400">new</span>{' '}
                         <span className="text-emerald-400">AIIntelligence</span>({'{'}
                         <div className="pl-4 text-neutral-400">
-                          privacy: <span className="text-emerald-300">&quot;100% on-device&quot;</span>,<br />
-                          model: <span className="text-emerald-300">&quot;whisper-local-quantized&quot;</span>,<br />
+                          privacy: <span className="text-emerald-300">&quot;Privasi terjaga&quot;</span>,<br />
+                          deployment: <span className="text-emerald-300">&quot;edge&quot;</span>,<br />
                           summaryAgent: <span className="text-sky-300">true</span>,<br />
                           botRequired: <span className="text-rose-400">false</span>,
                         </div>
@@ -914,18 +770,18 @@ function Home() {
 
                   {activeService === 'web' && (
                     <div className="space-y-3 leading-relaxed">
-                      <div className="text-neutral-500">// Modern edge SSR build manifest</div>
+                      <div className="text-neutral-500">// Information system build manifest</div>
                       <div>
-                        <span className="text-emerald-400">$</span> pnpm build --target=edge
+                        <span className="text-emerald-400">$</span> pnpm deploy
                       </div>
                       <div className="text-neutral-400 space-y-1 text-[11px]">
-                        <div>✓ 134 modules bundled in 190ms</div>
-                        <div>✓ Client payload: 24.8 kB (gzipped)</div>
-                        <div>✓ Edge cold start: &lt; 20ms</div>
-                        <div>✓ Core Web Vitals score: 100/100</div>
+                        <div>✓ Dashboard & panel admin</div>
+                        <div>✓ Validasi input di setiap endpoint API</div>
+                        <div>✓ Akses pengguna dibatasi per request</div>
+                        <div>✓ Bisa dipakai offline (PWA)</div>
                       </div>
                       <div className="p-3 rounded bg-neutral-900 border border-neutral-800 text-[11px] text-sky-400">
-                        ⚡ Deployed to Cloudflare Edge Network across 300+ regions
+                        ⚡ Berjalan di infrastruktur cloud dengan database terkelola
                       </div>
                     </div>
                   )}
@@ -983,122 +839,120 @@ function Home() {
           <div className="max-w-6xl mx-auto px-6">
             <div className="max-w-2xl">
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
-                Prinsip & Engineering Values
+                Nilai Komunitas
               </h2>
               <p className="mt-4 text-base sm:text-lg text-neutral-400 leading-relaxed">
-                Standar yang kami pegang dalam setiap baris kode, arsitektur, dan
-                keputusan produk yang kami buat.
+                Nilai yang kami pegang dalam belajar, berkarya, dan tumbuh bersama.
               </p>
             </div>
 
             {/* Asymmetric Modern Bento Grid */}
             <div className="mt-12 grid grid-cols-1 md:grid-cols-12 gap-6">
-              {/* Bento Card 1: AI-Native & Human-Centered (Large horizontal card - 7 cols) */}
+              {/* Bento Card 1: Rasa ingin tahu & eksperimen (Large horizontal card - 7 cols) */}
               <div className="md:col-span-7 rounded-2xl border border-neutral-800 bg-neutral-900/30 p-8 sm:p-10 flex flex-col justify-between hover:border-neutral-700/80 transition-all duration-200">
                 <div>
                   <div className="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mb-6">
                     <Sparkle size={24} weight="regular" />
                   </div>
                   <h3 className="text-2xl font-bold text-white">
-                    AI-Native & Human-Centered
+                    Rasa ingin tahu & eksperimen
                   </h3>
                   <p className="mt-4 text-sm sm:text-base text-neutral-300 leading-relaxed max-w-xl">
-                    Kami memanfaatkan kecerdasan AI untuk melipatgandakan kecepatan riset,
-                    prototyping, dan engineering—namun setiap keputusan arsitektur, empati desain,
-                    dan logika bisnis tetap berakar pada etika dan kebutuhan riil manusia.
+                    Kami berani mencoba hal baru, menguji gagasan, dan belajar dari kegagalan.
+                    Teknologi menjadi alat untuk memahami masalah dan menemukan kemungkinan baru.
                   </p>
                 </div>
 
                 {/* Visual Widget inside Bento */}
                 <div className="mt-8 pt-6 border-t border-neutral-800/80 grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div className="p-3 rounded-lg bg-neutral-950/70 border border-neutral-800 text-xs">
-                    <span className="text-emerald-400 block font-semibold mb-1">On-Device Priority</span>
-                    <span className="text-neutral-400 text-[11px]">Privasi data lokal tanpa kebocoran prompt</span>
+                    <span className="text-emerald-400 block font-semibold mb-1">Privasi</span>
+                    <span className="text-neutral-400 text-[11px]">Memahami keamanan dan privasi data</span>
                   </div>
                   <div className="p-3 rounded-lg bg-neutral-950/70 border border-neutral-800 text-xs">
-                    <span className="text-sky-400 block font-semibold mb-1">+5x Speedup</span>
-                    <span className="text-neutral-400 text-[11px]">Automasi alur kerja repetitif engineer</span>
+                    <span className="text-sky-400 block font-semibold mb-1">Eksperimen</span>
+                    <span className="text-neutral-400 text-[11px]">Mencoba pendekatan dan alat baru</span>
                   </div>
                   <div className="p-3 rounded-lg bg-neutral-950/70 border border-neutral-800 text-xs">
-                    <span className="text-white block font-semibold mb-1">100% Verified</span>
-                    <span className="text-neutral-400 text-[11px]">Validasi manual setiap baris logika</span>
+                    <span className="text-white block font-semibold mb-1">Refleksi</span>
+                    <span className="text-neutral-400 text-[11px]">Belajar dari hasil dan pengalaman</span>
                   </div>
                 </div>
               </div>
 
-              {/* Bento Card 2: Akar Komunitas, Standar Global (5 cols) */}
+              {/* Bento Card 2: Kolaborasi lintas disiplin (5 cols) */}
               <div className="md:col-span-5 rounded-2xl border border-neutral-800 bg-neutral-900/30 p-8 sm:p-10 flex flex-col justify-between hover:border-neutral-700/80 transition-all duration-200">
                 <div>
                   <div className="w-11 h-11 rounded-xl bg-neutral-800/70 border border-neutral-700/50 flex items-center justify-center text-emerald-400 mb-6">
                     <UsersThree size={24} weight="regular" />
                   </div>
                   <h3 className="text-2xl font-bold text-white">
-                    Akar Komunitas, Standar Global
+                    Kolaborasi lintas disiplin
                   </h3>
                   <p className="mt-4 text-sm sm:text-base text-neutral-300 leading-relaxed">
-                    Lahir dari semangat gotong royong komunitas lokal Trenggalek, tapi dijalankan
-                    dengan best practice software engineering dan arsitektur kelas industri di setiap karya yang kami rilis.
+                    Kami mempertemukan orang dari berbagai profesi dan pengalaman.
+                    Setiap orang punya sudut pandang dan sesuatu yang bisa dibagikan.
                   </p>
                 </div>
 
                 <div className="mt-8 pt-6 border-t border-neutral-800/80 flex items-center justify-between text-xs font-mono text-neutral-400">
                   <span className="flex items-center gap-2 text-white">
                     <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-                    Trenggalek Digital Ecosystem
+                    Berakar di Trenggalek
                   </span>
-                  <span className="text-emerald-400">Global Standards</span>
+                  <span className="text-emerald-400">Terbuka untuk semua</span>
                 </div>
               </div>
 
-              {/* Bento Card 3: Pragmatis & Zero Bloatware (5 cols) */}
+              {/* Bento Card 3: Kepedulian terhadap sekitar (5 cols) */}
               <div className="md:col-span-5 rounded-2xl border border-neutral-800 bg-neutral-900/30 p-8 sm:p-10 flex flex-col justify-between hover:border-neutral-700/80 transition-all duration-200">
                 <div>
                   <div className="w-11 h-11 rounded-xl bg-neutral-800/70 border border-neutral-700/50 flex items-center justify-center text-emerald-400 mb-6">
                     <ShieldCheck size={24} weight="regular" />
                   </div>
                   <h3 className="text-2xl font-bold text-white">
-                    Pragmatis & Zero Bloatware
+                    Kepedulian terhadap sekitar
                   </h3>
                   <p className="mt-4 text-sm sm:text-base text-neutral-300 leading-relaxed">
-                    Kami build fitur yang beneran bernilai buat user. Menghindari over-engineering
-                    dan kerumitan teknologi yang tidak perlu, menghasilkan sistem yang ringan, cepat, dan berdaya guna.
+                    Kami mendengarkan kebutuhan sekitar dan berusaha membuat teknologi yang
+                    mudah digunakan serta bermanfaat bagi kehidupan sehari-hari.
                   </p>
                 </div>
 
                 <div className="mt-8 pt-6 border-t border-neutral-800/80 flex flex-wrap gap-2 text-xs font-mono text-neutral-300">
                   <span className="px-2.5 py-1 rounded-md bg-neutral-950 border border-neutral-800">
-                    Bundle &lt; 30kB
+                    Kebutuhan warga
                   </span>
                   <span className="px-2.5 py-1 rounded-md bg-neutral-950 border border-neutral-800">
-                    Sub-50ms TTFB
+                    Aksesibilitas
                   </span>
                   <span className="px-2.5 py-1 rounded-md bg-neutral-950 border border-neutral-800">
-                    No Junk Libs
+                    Manfaat nyata
                   </span>
                 </div>
               </div>
 
-              {/* Bento Card 4: Clean Code & Maintainability (Large horizontal card - 7 cols) */}
+              {/* Bento Card 4: Berbagi pengetahuan (Large horizontal card - 7 cols) */}
               <div className="md:col-span-7 rounded-2xl border border-neutral-800 bg-neutral-900/30 p-8 sm:p-10 flex flex-col justify-between hover:border-neutral-700/80 transition-all duration-200">
                 <div>
                   <div className="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mb-6">
                     <CheckCircle size={24} weight="regular" />
                   </div>
                   <h3 className="text-2xl font-bold text-white">
-                    Clean Code & Maintainability
+                    Berbagi pengetahuan
                   </h3>
                   <p className="mt-4 text-sm sm:text-base text-neutral-300 leading-relaxed max-w-xl">
-                    Setiap baris kode ditulis rapi, modular, dan terdokumentasi dengan baik. Kami pastikan
-                    produk yang di-deliver gampang dirawat, di-audit, dan dikembangkan mandiri oleh tim mana pun dalam jangka panjang.
+                    Kami berbagi pengalaman, mendokumentasikan proses, dan saling membantu.
+                    Pengetahuan yang dibagikan dapat menjadi awal karya baru bagi orang lain.
                   </p>
                 </div>
 
                 <div className="mt-8 pt-6 border-t border-neutral-800/80 p-3 rounded-lg bg-neutral-950/80 border border-neutral-800 font-mono text-xs text-neutral-400 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
                     <GitBranch size={16} className="text-emerald-400" />
-                    <span className="text-neutral-300">Strict TypeScript • Clean Architecture • Modular Primitives</span>
+                    <span className="text-neutral-300">Dokumentasi • Diskusi • Berbagi pengalaman</span>
                   </div>
-                  <span className="text-emerald-400 shrink-0">Ready for Handoff</span>
+                  <span className="text-emerald-400 shrink-0">Belajar bersama</span>
                 </div>
               </div>
             </div>
@@ -1117,19 +971,19 @@ function Home() {
             </div>
 
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-tight">
-              Let&apos;s Build Something Meaningful
+              Selalu ada ruang untuk orang yang penasaran.
             </h2>
             <p className="mt-4 text-base sm:text-lg text-neutral-400 max-w-2xl mx-auto leading-relaxed">
-              Punya ide produk baru, butuh partner software development,
-              atau tertarik kolaborasi di project civic tech? Hubungi kami langsung
-              untuk diskusi santai tanpa birokrasi berbelit.
+              Developer, desainer, pelajar, peneliti, guru, pelaku usaha, atau siapa pun
+              yang tertarik dengan teknologi. Bawa rasa ingin tahumu, mari belajar
+              dan membuat sesuatu bersama.
             </p>
 
             {/* Direct 3-column contact channel cards */}
             <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-5 text-left">
               {/* WhatsApp Fast Response */}
               <a
-                href="https://wa.me/6281358999660?text=Halo%20nggalek.co%20labs%2C%20saya%20ingin%20diskusi%20project"
+                href="https://wa.me/6281358999660?text=Halo%20nggalek.co%20labs%2C%20saya%20ingin%20gabung%20komunitas"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-6 rounded-2xl border border-neutral-800 bg-neutral-900/40 hover:bg-neutral-900 hover:border-emerald-500/50 transition-all flex flex-col justify-between group"
@@ -1139,13 +993,13 @@ function Home() {
                     <WhatsappLogo size={24} weight="fill" />
                   </div>
                   <div className="text-xs text-neutral-500 font-mono">
-                    Fast Response • WhatsApp
+                    WhatsApp Komunitas
                   </div>
                   <div className="mt-1 text-base font-semibold text-white group-hover:text-emerald-400 transition-colors font-mono">
                     +62 813-5899-9660
                   </div>
                   <p className="mt-2 text-xs text-neutral-400 leading-relaxed">
-                    Respon cepat untuk konsultasi awal, scoping ide produk, atau tanya-tanya arsitektur teknologi.
+                    Kenalkan dirimu, ceritakan ide, atau mulai ngobrol tentang hal yang ingin kamu pelajari.
                   </p>
                 </div>
                 <div className="mt-6 pt-4 border-t border-neutral-800/80 flex items-center justify-between text-xs font-mono text-emerald-400 font-medium">
@@ -1164,13 +1018,13 @@ function Home() {
                     Official Email
                   </div>
                   <a
-                    href="mailto:labs@nggalek.co"
+                    href="mailto:contact@labs.nggalek.co"
                     className="mt-1 text-base font-semibold text-white hover:text-emerald-400 transition-colors block font-mono"
                   >
-                    labs@nggalek.co
+                    contact@labs.nggalek.co
                   </a>
                   <p className="mt-2 text-xs text-neutral-400 leading-relaxed">
-                    Kirimkan proposal, brief spesifikasi produk, atau undangan kolaborasi resmi.
+                    Kirimkan gagasan, pertanyaan, atau ajakan kolaborasi.
                   </p>
                 </div>
                 <div className="mt-6 pt-4 border-t border-neutral-800/80 flex items-center justify-between">
@@ -1226,78 +1080,7 @@ function Home() {
       </main>
 
       {/* Clean, Elegant Footer without Redundant Showcase Links */}
-      <footer className="border-t border-neutral-900 bg-neutral-950 py-12 text-sm text-neutral-400">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-neutral-900">
-            <div className="flex items-center gap-3.5">
-              <img
-                src="/logo.png"
-                alt="nggalek.co labs"
-                className="w-11 h-11 object-contain drop-shadow-[0_2px_12px_rgba(16,185,129,0.2)]"
-              />
-              <div>
-                <div className="flex items-center gap-1.5 text-white font-bold text-base leading-none">
-                  <span>nggalek.co</span>
-                  <span className="text-neutral-500 font-light">/</span>
-                  <span className="text-emerald-400 font-mono text-sm font-semibold">labs</span>
-                </div>
-                <p className="mt-1.5 text-xs text-neutral-500 max-w-md">
-                  AI-native community software agency dari Trenggalek, Jawa Timur.
-                </p>
-              </div>
-            </div>
-
-            {/* Navigation links directly in main row */}
-            <div className="flex flex-wrap items-center gap-6 text-xs font-medium text-neutral-400">
-              <a href="#karya" className="hover:text-neutral-200 transition-colors">
-                Works
-              </a>
-              <a href="/showcase" className="text-emerald-400 hover:text-emerald-300 transition-colors">
-                Showcase
-              </a>
-              <a href="#alur" className="hover:text-neutral-200 transition-colors">
-                Alur Kerja
-              </a>
-              <a href="#layanan" className="hover:text-neutral-200 transition-colors">
-                Capabilities
-              </a>
-              <a href="#prinsip" className="hover:text-neutral-200 transition-colors">
-                Prinsip
-              </a>
-              <a href="#kontak" className="hover:text-neutral-200 transition-colors">
-                Kontak
-              </a>
-              <a
-                href="https://github.com/nggalek-co/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-white transition-colors inline-flex items-center gap-1.5 text-neutral-500"
-              >
-                <GithubLogo size={14} />
-                <span>GitHub</span>
-              </a>
-              <a
-                href="https://wa.me/6281358999660?text=Halo%20nggalek.co%20labs"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-emerald-400 transition-colors inline-flex items-center gap-1.5 text-neutral-500"
-              >
-                <WhatsappLogo size={14} />
-                <span>WhatsApp</span>
-              </a>
-            </div>
-          </div>
-
-          <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
-            <div>
-              &copy; {new Date().getFullYear()} nggalek.co labs. Dibangun bersama komunitas Trenggalek.
-            </div>
-            <div className="font-mono text-[11px] text-neutral-600">
-              Craftsmanship • Impact • Open Web
-            </div>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   )
 }
