@@ -265,7 +265,7 @@ function Home() {
   const [activeService, setActiveService] = useState<ServiceKey>('ai')
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText('labs@nggalek.co')
+    navigator.clipboard.writeText('contact@labs.nggalek.co')
     setCopiedEmail(true)
     setTimeout(() => setCopiedEmail(false), 2500)
   }
@@ -1018,10 +1018,10 @@ function Home() {
                     Official Email
                   </div>
                   <a
-                    href="mailto:labs@nggalek.co"
+                    href="mailto:contact@labs.nggalek.co"
                     className="mt-1 text-base font-semibold text-white hover:text-emerald-400 transition-colors block font-mono"
                   >
-                    labs@nggalek.co
+                    contact@labs.nggalek.co
                   </a>
                   <p className="mt-2 text-xs text-neutral-400 leading-relaxed">
                     Kirimkan gagasan, pertanyaan, atau ajakan kolaborasi.
